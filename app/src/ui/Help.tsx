@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { trackOnce } from '../analytics.ts';
 import { IconCheck, IconCopy, IconHelp } from './icons.tsx';
 
-export const HELP_EMAIL = 'help@thelatexlab.com';
+import { config } from '../config.ts';
+
+const HELP_EMAIL = config.helpEmail;
 const MAILTO = `mailto:${HELP_EMAIL}?subject=${encodeURIComponent('LaTeX resume builder')}`;
 
 export function Help() {

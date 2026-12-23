@@ -485,7 +485,7 @@ export function App() {
               { key: 'reset', label: 'Start over', icon: <IconReset />, danger: true, onSelect: () => setConfirmReset(true) },
             ]}
           />
-          <Help />
+          {config.helpEmail && <Help />}
           {LATEX_EXPORT ? (
             <Menu
               label="Download"

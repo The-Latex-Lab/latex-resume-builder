@@ -5,7 +5,7 @@ type: software
 authors:
   - name: TheLaTeXLab
     website: "https://thelatexlab.com/"
-repository-code: "https://github.com/The-Latex-Lab/latex-resume"
+repository-code: "https://github.com/The-Latex-Lab/latex-resume-builder"
 url: "https://thelatexlab.com/latex-resume/"
 abstract: >-
   A resume builder that runs pdfLaTeX (TeX Live 2026, compiled to WebAssembly)

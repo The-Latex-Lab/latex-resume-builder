@@ -35,7 +35,7 @@ for (const t of TEMPLATES) {
   mkdirSync(dir, { recursive: true });
   const header = [
     `% ${t.name}`,
-    '% From the LaTeX resume builder by TheLaTeXLab: https://github.com/The-Latex-Lab/latex-resume',
+    '% From the LaTeX resume builder by TheLaTeXLab: https://github.com/The-Latex-Lab/latex-resume-builder',
     `% Edit it online, no LaTeX needed: https://thelatexlab.com/latex-resume/${t.id}/`,
     ...(credit ? [`% ${credit}`] : []),
     '% SPDX-License-Identifier: MIT (see templates/LICENSE). The example person is made up.',

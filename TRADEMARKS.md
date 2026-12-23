@@ -15,6 +15,6 @@ The code in this repository is open source. Our name and logo are not.
 - Suggest that we made, checked or support your copy when we did not.
 - Use our name or logo in a domain name, app name, package name or account name.
 
-Hosting your own copy? Give it your own name and logo, and change the links and the help address (`app/src/config.ts`, `app/src/ui/Help.tsx`) to yours. Your users should email you, not us.
+Hosting your own copy? Give it your own name and logo, change the links (`app/src/config.ts`) and set your own help address (`VITE_TLL_HELP_EMAIL`). Your users should email you, not us.
 
 Questions: help@thelatexlab.com.

@@ -12,7 +12,7 @@ import { DESIGNS, renderResume } from '../src/latex/render.ts';
 import { repairResume } from '../src/model/validate.ts';
 import { DEFAULT_PRESET, exampleResume, keepPrevious, loadDraft, loadOrigin, loadPrevious, parseResume, rawDraftText, saveDraft, saveOrigin, startingResume } from '../src/model/store.ts';
 import type { Resume } from '../src/model/types.ts';
-import { cleanParams, compileErrorLabel, errorName, track, trackError, trackOnce } from '../src/analytics.ts';
+import { cleanParams, compileErrorLabel, errorName } from '../src/event-labels.ts';
 
 const u = (...codes: number[]) => String.fromCodePoint(...codes);
 
@@ -668,43 +668,6 @@ for (const preset of [...PRESETS, BLANK]) {
   odd.name = 'Priya N. Raman';
   record('events: an error with a made-up name is "other"', errorName(odd) === 'other');
 
-  // Without gtag (and without the test list) nothing happens and nothing throws.
-  let quiet = true;
-  try {
-    track('resume_editor_open', { design: 'classic' });
-  } catch {
-    quiet = false;
-  }
-  record('events: without a page or gtag, track does nothing and does not throw', quiet);
-
-  // With a stand-in gtag and the test list, the way the browser test sets them up.
-  const calls: unknown[][] = [];
-  const events: Array<{ name: string; params: Record<string, unknown> }> = [];
-  (globalThis as any).window = { gtag: (...args: unknown[]) => calls.push(args), __tllEvents: events };
-  try {
-    track('resume_download_pdf', { design: 'classic', pages: 1, edited: true, code_mode: false, name: 'Priya N. Raman, Software Engineer at Northwind' });
-    record('events: gtag gets the event with the cleaned parameters', calls.length === 1 && calls[0][0] === 'event' && calls[0][1] === 'resume_download_pdf' && same(calls[0][2], { design: 'classic', pages: 1, edited: true, code_mode: false }), JSON.stringify(calls[0]));
-    record('events: the test list gets the same event', events.length === 1 && events[0].name === 'resume_download_pdf' && same(events[0].params, calls[0][2]));
-    track('Not An Event Name');
-    record('events: a name that is not ours is not sent', calls.length === 1);
-    trackOnce('resume_code_view');
-    trackOnce('resume_code_view');
-    trackOnce('resume_setting_change', { setting: 'paper' }, 'setting:paper');
-    trackOnce('resume_setting_change', { setting: 'margin' }, 'setting:margin');
-    trackOnce('resume_setting_change', { setting: 'paper' }, 'setting:paper');
-    record('events: trackOnce sends once per key', events.filter(e => e.name === 'resume_code_view').length === 1 && events.filter(e => e.name === 'resume_setting_change').length === 2);
-    trackError('compile', 'missing_brace');
-    trackError('compile', 'missing_brace');
-    trackError('engine_start', 'offline');
-    trackError('crash', 'TypeError');
-    trackError('script', 'RangeError');
-    const errors = events.filter(e => e.name === 'resume_error');
-    record('events: the same failure is reported once, and at most three per page', errors.length === 3 && same(errors.map(e => e.params.kind), ['compile', 'engine_start', 'crash']), JSON.stringify(errors.map(e => e.params)));
-    for (let i = 0; i < 100; i++) track('resume_code_copy');
-    record('events: at most 60 events per page load', events.length === 60 && calls.length === 60, `${events.length} events`);
-  } finally {
-    delete (globalThis as any).window;
-  }
 }
 
 const passed = results.filter(r => r.ok).length;

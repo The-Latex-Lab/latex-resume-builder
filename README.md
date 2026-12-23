@@ -2,7 +2,11 @@
 
 A resume builder that compiles LaTeX in the browser. You fill in a form, pick a template and download the PDF. The PDF is made by pdfLaTeX from TeX Live 2026, compiled to WebAssembly and running in the page. There is no server that compiles anything, and the resume is saved only in your browser.
 
-This is the code of the builder at [thelatexlab.com/latex-resume](https://thelatexlab.com/latex-resume/), made by TheLaTeXLab.
+**[Try it online](https://thelatexlab.com/latex-resume-builder/)** · [Templates](#templates) · [Run it](#run-it) · [Host your own copy](#host-your-own-copy)
+
+![Filling in the form and seeing the PDF change](docs/editor.gif)
+
+This is the code of the builder at [thelatexlab.com](https://thelatexlab.com/latex-resume-builder/), made by TheLaTeXLab.
 
 - **Engine.** pdfLaTeX compiled to WebAssembly ([Siglum](https://github.com/SiglumProject/siglum), built on BusyTeX). The first PDF needs a download of 20 MB to 30 MB. After that, a change to the resume recompiles in 0.33 s (median on an Apple M2), because only the body of the document is compiled again and the preamble is cached.
 - **Templates.** 7 templates. Each one is also in [`templates/`](templates/) as a `.tex` file under the MIT licence, which you can use on Overleaf or with your own TeX install without the builder.
@@ -37,8 +41,8 @@ This is the code of the builder at [thelatexlab.com/latex-resume](https://thelat
 You need [Node.js](https://nodejs.org/) 24 or newer.
 
 ```bash
-git clone https://github.com/The-Latex-Lab/latex-resume.git
-cd latex-resume/app
+git clone https://github.com/The-Latex-Lab/latex-resume-builder.git
+cd latex-resume-builder/app
 npm ci
 npm run dev
 ```
@@ -54,7 +58,7 @@ Run these from `app/`.
 | Command | What it checks | Needs |
 |---|---|---|
 | `npm run typecheck` | TypeScript, every file | Node |
-| `npm run qa:model` | Saved resumes are read and repaired safely, every template renders, usage events never carry resume text | Node |
+| `npm run qa:model` | Saved resumes are read and repaired safely, every template renders | Node |
 | `npm run qa:security` | Hostile text in every field of every template, hostile saved files, worst-case input timing | Node |
 | `npm run build` | The editor builds | Node |
 | `npm run qa:tex` | Every template x example x paper size x font size compiles with pdfLaTeX, and the text read back from the PDF is complete and in order | TeX Live, poppler, the engine folder |
@@ -90,6 +94,7 @@ Build-time settings:
 |---|---|---|
 | `VITE_TLL_RUNTIME_BASE` | empty, so `packages.siglum.org` | Where the engine folder is |
 | `VITE_TLL_GALLERY_URL` | our template gallery | Where the "Templates" link goes |
+| `VITE_TLL_HELP_EMAIL` | empty | Your help address. Empty hides the Help button |
 | `VITE_TLL_LATEX_VIEW` | `1` | `0` removes the code view |
 | `VITE_TLL_LATEX_EXPORT` | `0` | `1` adds a `.tex` download and "Open in Overleaf". Overleaf gets the LaTeX only when the person clicks that button |
 
@@ -104,7 +109,7 @@ A page can also set `window.TLL_RESUME` before the editor loads (see `app/src/co
 | Resume to LaTeX: escaping, links, the 7 designs | `app/src/latex/` |
 | The engine wrapper (Siglum: BusyTeX + TeX Live 2026 in WASM) | `app/src/engine/engine.ts` |
 | PDF preview and ATS text view (PDF.js) | `app/src/ui/pdf.ts` |
-| Usage counts. Off unless the host page turns them on, and never resume text | `app/src/analytics.ts` |
+| Usage counts: none in this copy. The functions are empty | `app/src/analytics.ts` |
 
 The code view is the one place where people write LaTeX themselves. It still runs only in their own browser, inside the WASM sandbox, with no shell escape and no network for TeX.
 

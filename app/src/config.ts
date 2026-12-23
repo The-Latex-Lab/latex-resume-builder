@@ -6,6 +6,7 @@ interface HostSettings {
   assetsUrl?: string;
   engineUrl?: string;
   noticesUrl?: string;
+  helpEmail?: string;
 }
 
 const host: HostSettings = (typeof window !== 'undefined' ? (window as unknown as { TLL_RESUME?: HostSettings }).TLL_RESUME : undefined) ?? {};
@@ -21,6 +22,11 @@ export const config = {
 
   /** THIRD-PARTY-NOTICES.txt URL for the menu. Empty hides the item. */
   noticesUrl: host.noticesUrl ?? '',
+
+  /** Address the Help button shows. Empty hides the button, so a copy hosted elsewhere never sends its users to us. */
+  helpEmail:
+    host.helpEmail ??
+    ((import.meta.env.VITE_TLL_HELP_EMAIL as string | undefined) || ''),
 };
 
 /** LaTeX code view. On unless built with VITE_TLL_LATEX_VIEW=0. */

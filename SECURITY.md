@@ -33,7 +33,7 @@ The resume builder has no backend. That decides most of this.
 | Slow input (regex backtracking in `**bold**`, `*italic*`, `[text](url)`) | Patterns that cannot nest or backtrack across brackets | `qa:security`: every field at 5,000 characters must render in under 1.5 s |
 | LaTeX typed into the code view | Runs only in the visitor's own browser, in WebAssembly, with no shell escape and no network for TeX. The worst it can do is crash their own tab | n/a |
 | HTML injection in the editor | Preact escapes all text. No `innerHTML`, no `eval`, no `postMessage` handlers | code review, CodeQL |
-| Resume content in analytics | Events accept ids, fixed labels, numbers and booleans only, strings capped at 40 characters. Off unless the host page turns them on | `qa:model` |
+| Resume content in analytics | This copy sends no usage counts: the functions in `app/src/analytics.ts` are empty. The version on thelatexlab.com passes only ids, fixed labels, numbers and booleans, strings capped at 40 characters | `qa:model` |
 | Tampered engine files | The build script checks every engine file by SHA-256 against the release's file list, which is itself pinned by SHA-256, and every extra TeX Live package by its published SHA-512 | `make-engine-folder.mjs` stops on any mismatch |
 | Supply chain | Exact versions in `package-lock.json`, `npm ci` in CI, every GitHub Action pinned to a commit SHA, read-only workflow tokens, Dependabot, gitleaks on every push | CI |
 
