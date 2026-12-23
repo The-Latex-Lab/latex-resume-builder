@@ -1,5 +1,7 @@
 # Software Engineer LaTeX Resume Template
 
+**This template has its own repository: [software-engineer-latex-resume-template](https://github.com/The-Latex-Lab/software-engineer-latex-resume-template).** Go there for instructions and the Overleaf button.
+
 ![Software Engineer LaTeX Resume Template, first page](preview.webp)
 
 For engineers with a few years behind them. One-line job headings and tight spacing fit more on one page.
