@@ -1,5 +1,7 @@
 # Data Scientist LaTeX Resume Template
 
+**This template has its own repository: [data-scientist-latex-resume-template](https://github.com/The-Latex-Lab/data-scientist-latex-resume-template).** Go there for instructions and the Overleaf button.
+
 ![Data Scientist LaTeX Resume Template, first page](preview.webp)
 
 Clean and modern, with one accent colour. Room for models, experiments and measured results.
