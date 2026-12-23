@@ -1,5 +1,7 @@
 # Academic LaTeX CV Template
 
+**This template has its own repository: [academic-latex-cv-template](https://github.com/The-Latex-Lab/academic-latex-cv-template).** Go there for instructions and the Overleaf button.
+
 ![Academic LaTeX CV Template, first page](preview.webp)
 
 A multi-page academic CV in LaTeX, with dates on the left and room for publications, grants, teaching and talks.

@@ -53,6 +53,7 @@ for (const t of TEMPLATES) {
   writeFileSync(join(dir, 'README.md'), [
     `# ${t.name}`,
     '',
+    ...(OWN_REPO.has(t.id) ? [`**This template has its own repository: [${t.id}](${home(t.id)}).** Go there for instructions and the Overleaf button.`, ''] : []),
     `![${t.name}, first page](preview.webp)`,
     '',
     `${t.blurb}${credit ? ` ${credit}` : ''}`,
