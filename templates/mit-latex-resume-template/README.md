@@ -1,5 +1,7 @@
 # MIT LaTeX Resume Template
 
+**This template has its own repository: [mit-latex-resume-template](https://github.com/The-Latex-Lab/mit-latex-resume-template).** Go there for instructions and the Overleaf button.
+
 ![MIT LaTeX Resume Template, first page](preview.webp)
 
 The layout of MIT's career office sample resumes, rebuilt in LaTeX. Section names on the left, set in Times.

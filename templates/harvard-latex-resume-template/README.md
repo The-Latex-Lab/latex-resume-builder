@@ -1,5 +1,7 @@
 # Harvard LaTeX Resume Template
 
+**This template has its own repository: [harvard-latex-resume-template](https://github.com/The-Latex-Lab/harvard-latex-resume-template).** Go there for instructions and the Overleaf button.
+
 ![Harvard LaTeX Resume Template, first page](preview.webp)
 
 The classic one-page format from Harvard's career office guides, rebuilt in LaTeX. Clean and traditional.

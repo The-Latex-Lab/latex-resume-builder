@@ -24,7 +24,7 @@ const BEGIN = '<!-- templates:begin -->';
 const END = '<!-- templates:end -->';
 
 // Templates with a repository of their own; the gallery links there.
-const OWN_REPO = new Set(['academic-latex-cv-template', 'software-engineer-latex-resume-template', 'data-scientist-latex-resume-template']);
+const OWN_REPO = new Set(['academic-latex-cv-template', 'software-engineer-latex-resume-template', 'data-scientist-latex-resume-template', 'mit-latex-resume-template', 'harvard-latex-resume-template']);
 const home = (id: string) => OWN_REPO.has(id) ? `https://github.com/The-Latex-Lab/${id}` : `templates/${id}/`;
 
 const rows: string[] = [];
