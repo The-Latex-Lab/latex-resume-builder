@@ -23,6 +23,10 @@ const previews = join(here, '..', 'public', 'previews');
 const BEGIN = '<!-- templates:begin -->';
 const END = '<!-- templates:end -->';
 
+// Templates with a repository of their own; the gallery links there.
+const OWN_REPO = new Set(['academic-latex-cv-template']);
+const home = (id: string) => OWN_REPO.has(id) ? `https://github.com/The-Latex-Lab/${id}` : `templates/${id}/`;
+
 const rows: string[] = [];
 for (const t of TEMPLATES) {
   const example = t.presets[0];
@@ -63,11 +67,11 @@ for (const t of TEMPLATES) {
     'MIT licence, see [../LICENSE](../LICENSE).',
     '',
   ].join('\n'));
-  rows.push(`| [${t.name}](templates/${t.id}/) | ${t.blurb}${t.credit ? ` ${t.credit}` : ''} | [Edit online](https://thelatexlab.com/latex-resume/${t.id}/) |`);
+  rows.push(`| [${t.name}](${home(t.id)}) | ${t.blurb}${t.credit ? ` ${t.credit}` : ''} | [Edit online](https://thelatexlab.com/latex-resume/${t.id}/) |`);
 }
 
 // The gallery in the top README: one picture per template, three to a row.
-const cells = TEMPLATES.map(t => `<td align="center" valign="top" width="33%"><a href="templates/${t.id}/"><img src="templates/${t.id}/preview.webp" alt="${t.name}, first page" width="240"></a><br><b>${t.short}</b></td>`);
+const cells = TEMPLATES.map(t => `<td align="center" valign="top" width="33%"><a href="${home(t.id)}"><img src="templates/${t.id}/preview.webp" alt="${t.name}, first page" width="240"></a><br><b>${t.short}</b></td>`);
 const gallery: string[] = ['<table>'];
 for (let i = 0; i < cells.length; i += 3) gallery.push(`<tr>${cells.slice(i, i + 3).join('')}</tr>`);
 gallery.push('</table>', '', '| Template | What it is | |', '|---|---|---|', ...rows);
